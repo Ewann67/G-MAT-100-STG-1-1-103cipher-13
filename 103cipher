@@ -24,6 +24,23 @@ def smallest_mat(str):
         matrix.append(current_row)
     return matrix
 
+def n_cols_mat(str, n):
+    values = []
+    for i in str:
+        values.append(ord(i))
+    missing = n * n - len(values)
+    for i in range(missing):
+        values.append(0)
+    matrix = []
+    index = 0
+    for row in range(n):
+        current_row = []
+        for col in range(n):
+            current_row.append(values[index])
+            index += 1
+        matrix.append(current_row)
+    return matrix
+
 def type_matrix(m1):
     row = 0
     cols = 0
@@ -37,8 +54,42 @@ def type_matrix(m1):
     cols = int(cols)
     return [row, cols]
 
+def transpose_mat(matrix):
+    rows_counter = 0
+    cols_counter = 0
+    i = 0
+    for row in matrix:
+        rows_counter += 1
+        current_row = matrix[i]
+        i += 1
+        for col in current_row:
+            cols_counter += 1
+    cols_counter = cols_counter // rows_counter
+
+    res = []
+    x = 0
+    for row in range(cols_counter):
+        current_row = []
+        y = 0
+        for cols in range(rows_counter):
+            current_row.append(matrix[y][x])
+            y += 1
+        res.append(current_row)
+        x += 1
+    return res
+
 def determinant_2x2(matrix):
     return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
+
+def inverse_2x2(matrix):
+    a = matrix[0][0]
+    b = matrix[0][1]
+    c = matrix[1][0]
+    d = matrix[1][1]
+    det = (a * d) - (b * c)
+    if det == 0:
+        return None
+    return [[d/det, -b/det], [-c/det, a/det]]
 
 def multi_matrice(m1 , m2):
     mat1 = type_matrix(m1)
