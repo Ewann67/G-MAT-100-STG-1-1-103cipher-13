@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+
+import math
+import sys
+
+def smallest_mat(str):
+    values = []
+    counter = 0
+    for i in str:
+        values.append(ord(i))
+        counter += 1
+    n = math.ceil(math.sqrt(len(values)))
+    matrix = []
+    missing = n*n - len(values)
+    for i in range(missing):
+        values.append(0)
+    matrix = []
+    index = 0
+    for row in range(n):
+        current_row = []
+        for col in range(n):
+            current_row.append(values[index])
+            index += 1
+        matrix.append(current_row)
+    return matrix
+
+def type_matrix(m1):
+    row = 0
+    cols = 0
+
+    for i in m1:
+        current_rom = m1[row]
+        row += 1
+        for j in current_rom:
+            cols += 1
+    cols /= row
+    cols = int(cols)
+    return [row, cols]
+
+def determinant_2x2(matrix):
+    return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
+
+def multi_matrice(m1 , m2):
+    mat1 = type_matrix(m1)
+    mat2 = type_matrix(m2)
+    rev = [mat2[1], mat2[0]]
+    i = 0
+    state = 0
+
+    for i in range(len(mat1)):
+        if (rev[i] == mat1[i]):
+            state = 1
+        else:
+            state = 0
+            break
+    if (state == 0):
+        sys.exit(84)
+    rows_m1 = len(m1)
+    cols_m1 = len(m1[0])
+    cols_m2 = len(m2[0])
+    result = [[0 for _ in range(cols_m2)] for _ in range(rows_m1)]
+    for i in range(rows_m1):
+        for j in range(cols_m2):
+            for k in range(cols_m1):
+                result[i][j] += m1[i][k] * m2[k][j]
+    return result
+
+def main():
+    m1 = [[1,5,5],[1,2,3]]
+    m2 = [[1,5],[5,7],[8,3]]
+    multi_matrice(m1, m2)
+
+if __name__ == "__main__":
+    main()
